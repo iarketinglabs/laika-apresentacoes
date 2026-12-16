@@ -476,6 +476,11 @@ section.cover .cover-visual{width:740px;height:740px;top:225px;right:80px}
 .slide.contatos .contatos-title{margin:16px 0 0;font:400 92px/1 var(--display);letter-spacing:.02em;text-transform:uppercase;color:var(--cream-100)}
 .slide.contatos .contatos-qr{margin-top:36px;padding:30px;border-radius:28px;background:#FFFFFF;line-height:0}
 .slide.contatos .contatos-qr img{display:block;width:420px;height:420px}
+/* Slide 25 (encerramento): três QR codes. Só este slide; o slide 1 continua com dois. */
+.slide.contatos.contatos-tres .contatos-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.slide.contatos.contatos-tres .contatos-grid::before{left:33.333%}
+.slide.contatos.contatos-tres .contatos-grid::after{content:"";position:absolute;top:0;bottom:0;left:66.666%;width:2px;margin-left:-1px;background:var(--cyan-500);opacity:.35}
+.slide.contatos.contatos-tres .contatos-title{font-size:64px}
 </style>
 <style id="resumo-2027">
 /* Resumo 2027 (slide 27 de 28): entre o Act III (marca) e o encerramento de contatos. Os três pilares são os do slide 6. */
@@ -491,6 +496,10 @@ section.cover .cover-visual{width:740px;height:740px;top:225px;right:80px}
 .resumo-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
 .resumo-card li{font:400 24px/1.3 var(--text);color:var(--g700)}
 .resumo-start{margin:0;padding:16px 26px;font:400 26px/1.3 var(--text);color:var(--g900);background:var(--cyan-100);border-left:8px solid var(--cyan-700);border-radius:14px}
+</style>
+<style id="tela-cheia">
+/* Botão de tela cheia na barra de navegação (a tecla F faz o mesmo, em player.js). */
+#slide-nav #slide-full svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -748,7 +757,7 @@ section.cover .cover-visual{width:740px;height:740px;top:225px;right:80px}
 <div class="canto-tl">AtomiCon - 1st Edition</div>
 <div class="assinatura"><img src="assets/marca/pedro-armbrust-redondo.png" alt=""><span>PEDRO ARMBRUST</span></div>
 </section>
-<section class="slide contatos" aria-label="25 / 25" aria-hidden="true">
+<section class="slide contatos contatos-tres" aria-label="25 / 25" aria-hidden="true">
 <div class="progress" style="--progress:100.0%"></div>
 <span class="counter">25 / 25</span>
 <div class="canto-tl">AtomiCon - 1st Edition</div>
@@ -763,10 +772,11 @@ section.cover .cover-visual{width:740px;height:740px;top:225px;right:80px}
 <h2 class="contatos-title">Follow me</h2>
 <div class="contatos-qr"><img src="assets/contatos/qrcode-linkedin.png" width="420" height="420" alt="QR code: follow Pedro Armbrust on LinkedIn"></div>
 </div>
-</div>
+<div class="contatos-col"><svg class="contatos-mark" viewBox="0 0 176 176" role="img" aria-label="Presentation icon"><rect x="18" y="26" width="140" height="94" rx="12" fill="none" stroke="#FCF9F2" stroke-width="8"/><path d="M76 52 L76 94 L112 73 Z" fill="#67BBC0"/><path d="M88 120 V146 M62 152 H114" fill="none" stroke="#FCF9F2" stroke-width="8" stroke-linecap="round"/></svg><h2 class="contatos-title">Get this deck:</h2><div class="contatos-qr"><img src="assets/contatos/qrcode-deck.png" width="420" height="420" alt="QR code: get this deck at iarketinglabs.github.io/laika-apresentacoes/atomicon-2026/"></div></div></div>
 </section>
 </div></main>
   <nav id="slide-nav" aria-label="Slide navigation">
+    <button id="slide-full" type="button" aria-label="Full screen" aria-pressed="false" title="Full screen (F)"><svg class="icon-enter" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="icon-exit" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
     <button id="slide-prev" type="button" aria-label="Previous slide">&#8592;</button>
     <button id="slide-next" type="button" aria-label="Next slide">&#8594;</button>
   </nav>

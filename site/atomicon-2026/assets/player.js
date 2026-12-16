@@ -6,6 +6,7 @@
   const data = document.getElementById('notes-data');
   const viewport = document.getElementById('viewport');
   const prev = document.getElementById('slide-prev'), next = document.getElementById('slide-next');
+  const full = document.getElementById('slide-full');
   if (document.documentElement.lang.toLowerCase().startsWith('pt')) {
     document.getElementById('slide-nav').setAttribute('aria-label', 'Navegação dos slides');
     prev.setAttribute('aria-label', 'Slide anterior');
@@ -56,6 +57,24 @@
     if (window.DeckMotion && DeckMotion.step(slides[index], direction)) return;
     show(index + direction);
   }
+  // Tela cheia: o botão e a tecla F usam a mesma função; o ícone segue o estado real do navegador.
+  function toggleFullscreen() {
+    const action = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    action.then(syncFullscreen, () => { document.getElementById('help').hidden = false; });
+  }
+  function syncFullscreen() {
+    if (!full) return;
+    const on = Boolean(document.fullscreenElement);
+    full.setAttribute('aria-pressed', String(on));
+    full.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+    full.title = on ? 'Exit full screen (F)' : 'Full screen (F)';
+    full.querySelector('.icon-enter').toggleAttribute('hidden', on);
+    full.querySelector('.icon-exit').toggleAttribute('hidden', !on);
+  }
+  if (full) {
+    full.addEventListener('click', toggleFullscreen);
+    document.addEventListener('fullscreenchange', syncFullscreen);
+  }
   window.addEventListener('resize', fit);
   prev.addEventListener('click', () => advance(-1));
   next.addEventListener('click', () => advance(1));
@@ -91,10 +110,8 @@
     else if (key === 's' && panel) panel.hidden = !panel.hidden;
     else if (key === 't') start = Date.now();
     else if (key === '?') { const help = document.getElementById('help'); help.hidden = !help.hidden; }
-    else if (key === 'f') {
-      const action = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
-      action.catch(() => { document.getElementById('help').hidden = false; });
-    } else if (key === 'p') window.print();
+    else if (key === 'f') toggleFullscreen();
+    else if (key === 'p') window.print();
     else return;
     event.preventDefault();
   });
